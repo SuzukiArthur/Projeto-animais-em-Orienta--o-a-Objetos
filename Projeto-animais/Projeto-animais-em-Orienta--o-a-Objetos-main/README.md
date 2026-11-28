@@ -1,7 +1,7 @@
 # Sistema de Gerenciamento de Animais
 
 Projeto 2 (P2) da disciplina de Programação Orientada a Objetos com Java e JPA.
-Aplicação Java de console que persiste dados em banco relacional (SQLite) com **JDBC puro**, usando **duas entidades ligadas em relacionamento 1:N**.
+Aplicação Java de console que persiste dados em banco relacional (MySQL) com **JDBC puro**, usando **duas entidades ligadas em relacionamento 1:N**.
 
 ## 1. Integrantes
 
@@ -26,7 +26,7 @@ Os animais seguem a hierarquia da parte 1 do projeto:
 - `Mamifero` (subclasse): número de patas e produção de leite diária.
 - `Ave` (subclasse): envergadura das asas e capacidade de voo.
 
-Os dados são gravados em um arquivo de banco SQLite (`animais.db`), criado automaticamente na pasta de execução. Ao reiniciar o programa, os dados continuam disponíveis.
+Os dados são gravados em um banco MySQL (`animais`), criado automaticamente. Ao reiniciar o programa, os dados continuam disponíveis.
 
 ## 4. Modelo de Dados
 
@@ -36,13 +36,13 @@ O sistema modela **2 entidades** relacionadas em **1:N**: um `Tutor` possui vár
 erDiagram
     TUTOR ||--o{ ANIMAL : possui
     TUTOR {
-        INTEGER id PK
+        INT id PK
         TEXT nome
         TEXT telefone
     }
     ANIMAL {
-        INTEGER id PK
-        INTEGER tutor_id FK
+        INT id PK
+        INT tutor_id FK
         TEXT tipo
         TEXT nome
         TEXT especie
@@ -63,7 +63,7 @@ erDiagram
 
 - **Linguagem:** Java 17 ou superior (usa `switch` com `->` e *pattern matching* em `instanceof`).
 - **Persistência:** JDBC puro (sem JPA, sem Hibernate).
-- **Banco de dados:** SQLite, via driver `sqlite-jdbc` (org.xerial), versão 3.46.0.0 ou qualquer 3.x.
+- **Banco de dados:** MySQL 8, via driver `mysql-connector-j` (com.mysql), versão 8.x.
 - **IDE:** qualquer uma (IntelliJ IDEA, Eclipse, VS Code) ou linha de comando.
 - **JDK:** 17 ou superior.
 
@@ -73,12 +73,15 @@ erDiagram
 Projeto-animais-em-Orienta--o-a-Objetos-main/
 ├── README.md
 ├── SistemaAnimais.java                  Menu CLI e fluxo principal
+├── schema.sql                           Script SQL opcional
 └── ProjetoAnimais/
     ├── Animal.java                      Classe base abstrata da hierarquia
     ├── Mamifero.java                    Subclasse de Animal
     ├── Ave.java                         Subclasse de Animal
     ├── Tutor.java                       Entidade "1" do relacionamento 1:N
     ├── TipoAnimal.java                  Enumerador dos tipos de animal
+    ├── conexao/
+    │   └── ConexaoMySQL.java        Conexão com o MySQL e criação das tabelas
     ├── excecao/
     │   ├── PersistenciaException.java           Falhas de acesso ao banco
     │   └── RecursoNaoEncontradoException.java   ID inexistente
@@ -87,7 +90,7 @@ Projeto-animais-em-Orienta--o-a-Objetos-main/
         ├── RepositorioTutor.java        Interface para Tutor
         ├── RepositorioAnimal.java       Interface para Animal (inclui consulta por tutor)
         └── jdbc/
-            ├── ConexaoSQLite.java       Conexão e criação das tabelas
+            ├── ConexaoMySQL.java       Conexão e criação das tabelas
             ├── TutorRepositorioJdbc.java
             └── AnimalRepositorioJdbc.java
 ```
@@ -96,36 +99,40 @@ Conceitos das aulas aplicados: herança e polimorfismo (aulas anteriores à 7), 
 
 ## 7. Como Executar
 
-### 7.1 Baixar o driver do SQLite
+### 7.1 Preparar o MySQL e o driver
 
-O projeto não inclui arquivos `.jar`. Crie uma pasta `lib/` na raiz do projeto e baixe o driver `sqlite-jdbc` (por exemplo, `sqlite-jdbc-3.46.0.0.jar`) do Maven Central para dentro dela.
+1. Tenha um servidor MySQL 8 em execução (porta 3306). O programa cria o banco `animais` e as tabelas sozinho. Opcionalmente, rode o `schema.sql`.
+2. Crie a pasta `lib/` na raiz e baixe o `mysql-connector-j-8.4.0.jar` do Maven Central para dentro dela.
+3. A conexão usa por padrão `localhost:3306`, banco `animais`, usuário `root` e senha vazia. Para mudar, defina as variáveis de ambiente `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD`.
+4. `Net Start Mysql80`
 
 ### 7.2 Compilar e executar pela linha de comando
 
-Linux / macOS (a partir da pasta raiz do projeto):
+Linux / macOS:
 
 ```bash
 mkdir -p out
-javac -d out -cp lib/sqlite-jdbc-3.46.0.0.jar $(find . -name "*.java")
-java -cp out:lib/sqlite-jdbc-3.46.0.0.jar SistemaAnimais
+javac -d out -cp lib/mysql-connector-j-8.4.0.jar $(find . -name "*.java")
+DB_PASSWORD=suasenha java -cp out:lib/mysql-connector-j-8.4.0.jar SistemaAnimais
 ```
 
-Windows (Prompt de Comando, a partir da pasta raiz do projeto):
+Windows (Prompt de Comando):
 
 ```bat
 mkdir out
 dir /s /b *.java > fontes.txt
-javac -d out -cp lib\sqlite-jdbc-3.46.0.0.jar @fontes.txt
-java -cp out;lib\sqlite-jdbc-3.46.0.0.jar SistemaAnimais
+javac -d out -cp lib\mysql-connector-j-8.4.0.jar @fontes.txt
+set DB_PASSWORD=suasenha
+java -cp out;lib\mysql-connector-j-8.4.0.jar SistemaAnimais
 ```
 
 ### 7.3 Executar pela IDE
 
 1. Crie um projeto Java e importe os arquivos `.java` mantendo as pastas (`ProjetoAnimais/...`).
-2. Adicione `sqlite-jdbc-3.46.0.0.jar` às dependências do projeto (em IntelliJ: *Project Structure → Libraries*; em Eclipse: *Build Path → Add External JARs*).
+2. Adicione `mysql-connector-j-8.4.0.jar` às dependências do projeto (em IntelliJ: *Project Structure → Libraries*; em Eclipse: *Build Path → Add External JARs*).
 3. Execute a classe `SistemaAnimais`.
 
-O arquivo `animais.db` é criado automaticamente na pasta de onde o programa é executado. Se o driver não estiver no classpath, o programa exibe uma mensagem explicando o problema e encerra.
+O banco `animais` é criado automaticamente no servidor MySQL. Se o MySQL estiver desligado ou o driver não estiver no classpath, o programa exibe uma mensagem explicando o problema e encerra.
 
 ## 8. Funcionalidades
 
@@ -209,4 +216,4 @@ Número de patas: 4, Produção de leite diária: 0.0 L
 - Não há testes automatizados nem migrations, conforme a especificação do trabalho.
 - Não há uso de containers (Docker ou similares).
 - Não são enviados arquivos compilados (`.class`), `.jar` nem a pasta `target`.
-- O banco `animais.db` é gerado em tempo de execução e não faz parte da entrega.
+- O banco é gerado em tempo de execução e não faz parte da entrega.

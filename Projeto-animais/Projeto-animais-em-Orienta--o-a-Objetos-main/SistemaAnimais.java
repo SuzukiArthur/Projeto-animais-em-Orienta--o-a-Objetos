@@ -24,7 +24,7 @@ import ProjetoAnimais.excecao.RecursoNaoEncontradoException;
 import ProjetoAnimais.repositorio.RepositorioAnimal;
 import ProjetoAnimais.repositorio.RepositorioTutor;
 import ProjetoAnimais.repositorio.jdbc.AnimalRepositorioJdbc;
-import ProjetoAnimais.repositorio.jdbc.ConexaoSQLite;
+import ProjetoAnimais.conexao.ConexaoMySQL;
 import ProjetoAnimais.repositorio.jdbc.TutorRepositorioJdbc;
 
 public class SistemaAnimais {
@@ -36,13 +36,13 @@ public class SistemaAnimais {
     public static void main(String[] args) {
 
         try {
-            ConexaoSQLite.criarTabelas();
+            ConexaoMySQL.criarTabelas();
         } catch (PersistenciaException e) {
             System.out.println("Não foi possível preparar o banco: " + e.getMessage());
             if (e.getCause() != null) {
                 System.out.println("Detalhe: " + e.getCause().getMessage());
             }
-            System.out.println("Verifique se o driver sqlite-jdbc está no classpath (veja o README.md).");
+            System.out.println("Verifique se o MySQL está em execução, se usuário/senha estão corretos e se o mysql-connector-j está no classpath (veja o README.md).");
             return;
         }
 

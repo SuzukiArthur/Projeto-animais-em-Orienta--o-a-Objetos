@@ -9,6 +9,7 @@ import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
+import ProjetoAnimais.conexao.ConexaoMySQL;
 import ProjetoAnimais.Animal;
 import ProjetoAnimais.Ave;
 import ProjetoAnimais.Mamifero;
@@ -30,7 +31,7 @@ public class AnimalRepositorioJdbc implements RepositorioAnimal {
         String sql = "INSERT INTO animal (tutor_id, tipo, nome, especie, idade, peso, " +
                 "numero_patas, producao_leite, envergadura_asas, capacidade_voo) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        try (Connection c = ConexaoSQLite.abrir();
+        try (Connection c = ConexaoMySQL.abrir();
                 PreparedStatement ps = c.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             preencher(ps, animal);
@@ -52,7 +53,7 @@ public class AnimalRepositorioJdbc implements RepositorioAnimal {
     @Override
     public Animal buscarPorId(int id) throws RecursoNaoEncontradoException, PersistenciaException {
         String sql = "SELECT " + COLUNAS + " FROM animal WHERE id = ?";
-        try (Connection c = ConexaoSQLite.abrir();
+        try (Connection c = ConexaoMySQL.abrir();
                 PreparedStatement ps = c.prepareStatement(sql)) {
 
             ps.setInt(1, id);
@@ -84,7 +85,7 @@ public class AnimalRepositorioJdbc implements RepositorioAnimal {
         String sql = "UPDATE animal SET tutor_id = ?, tipo = ?, nome = ?, especie = ?, idade = ?, peso = ?, " +
                 "numero_patas = ?, producao_leite = ?, envergadura_asas = ?, capacidade_voo = ? " +
                 "WHERE id = ?";
-        try (Connection c = ConexaoSQLite.abrir();
+        try (Connection c = ConexaoMySQL.abrir();
                 PreparedStatement ps = c.prepareStatement(sql)) {
 
             preencher(ps, animal);
@@ -100,7 +101,7 @@ public class AnimalRepositorioJdbc implements RepositorioAnimal {
     @Override
     public void remover(int id) throws RecursoNaoEncontradoException, PersistenciaException {
         String sql = "DELETE FROM animal WHERE id = ?";
-        try (Connection c = ConexaoSQLite.abrir();
+        try (Connection c = ConexaoMySQL.abrir();
                 PreparedStatement ps = c.prepareStatement(sql)) {
 
             ps.setInt(1, id);
@@ -116,7 +117,7 @@ public class AnimalRepositorioJdbc implements RepositorioAnimal {
 
     private List<Animal> executarListagem(String sql, Integer tutorId) throws PersistenciaException {
         List<Animal> animais = new ArrayList<>();
-        try (Connection c = ConexaoSQLite.abrir();
+        try (Connection c = ConexaoMySQL.abrir();
                 PreparedStatement ps = c.prepareStatement(sql)) {
 
             if (tutorId != null) {
@@ -145,11 +146,11 @@ public class AnimalRepositorioJdbc implements RepositorioAnimal {
         if (animal instanceof Mamifero m) {
             ps.setInt(7, m.getNumeroPatas());
             ps.setDouble(8, m.getProducaoLeiteDiaria());
-            ps.setNull(9, Types.REAL);
+            ps.setNull(9, Types.DOUBLE);
             ps.setNull(10, Types.BOOLEAN);
         } else if (animal instanceof Ave v) {
             ps.setNull(7, Types.INTEGER);
-            ps.setNull(8, Types.REAL);
+            ps.setNull(8, Types.DOUBLE);
             ps.setDouble(9, v.getEnvergaduraAsas());
             ps.setBoolean(10, v.isCapacidadeVoo());
         }
