@@ -1,0 +1,6 @@
+{
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar",
+        "Projeto-animais/Projeto-animais-em-Orienta--o-a-Objetos-main/ProjetoAnimais/lib/mysql-connector-j-26.10.0.jar"
+    ]
+}
