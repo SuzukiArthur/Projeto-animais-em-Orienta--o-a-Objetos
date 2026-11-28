@@ -104,7 +104,7 @@ Conceitos das aulas aplicados: herança e polimorfismo (aulas anteriores à 7), 
 1. Tenha um servidor MySQL 8 em execução (porta 3306). O programa cria o banco `animais` e as tabelas sozinho. Opcionalmente, rode o `schema.sql`.
 2. Crie a pasta `lib/` na raiz e baixe o `mysql-connector-j-8.4.0.jar` do Maven Central para dentro dela.
 3. A conexão usa por padrão `localhost:3306`, banco `animais`, usuário `root` e senha vazia. Para mudar, defina as variáveis de ambiente `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD`.
-4. `Net Start Mysql80`
+4. Iniciar pelo Cmd/Terminal `Net Start Mysql80`
 
 ### 7.2 Compilar e executar pela linha de comando
 
