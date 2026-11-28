@@ -42,7 +42,8 @@ public class SistemaAnimais {
             if (e.getCause() != null) {
                 System.out.println("Detalhe: " + e.getCause().getMessage());
             }
-            System.out.println("Verifique se o MySQL está em execução, se usuário/senha estão corretos e se o mysql-connector-j está no classpath (veja o README.md).");
+            System.out.println(
+                    "Verifique se o MySQL está em execução, se usuário/senha estão corretos e se o mysql-connector-j está no classpath (veja o README.md).");
             return;
         }
 
@@ -224,11 +225,13 @@ public class SistemaAnimais {
         System.out.println("Animal removido com sucesso!");
     }
 
-    // Demonstração de herança: a lista contém Animal, mas cada item se comporta como Mamifero ou Ave //
+    // Demonstração de herança: a lista contém Animal, mas cada item se comporta
+    // como Mamifero ou Ave //
     private static void exibirLista(List<Animal> lista) {
         System.out.println("\nAnimais cadastrados (" + lista.size() + ")");
         for (Animal a : lista) {
-            System.out.println("[ID " + a.getId() + "] Tutor ID " + a.getTutorId() + " | " + a.getTipo().getDescricao());
+            System.out
+                    .println("[ID " + a.getId() + "] Tutor ID " + a.getTutorId() + " | " + a.getTipo().getDescricao());
             a.exibirInformacoes();
         }
     }
@@ -248,7 +251,8 @@ public class SistemaAnimais {
         double fatorIdade = lerDouble("Fator de idade (ex: 1.0 = adulto, 0.8 = idoso): ");
 
         System.out.println("\nResultados para " + a.getNome() + ":");
-        System.out.println("  Versão sem parâmetros: " + String.format("%.3f", a.calcularConsumoAlimentar()) + " kg/dia");
+        System.out
+                .println("  Versão sem parâmetros: " + String.format("%.3f", a.calcularConsumoAlimentar()) + " kg/dia");
         System.out.println("  Versão com 1 parâmetro: "
                 + String.format("%.3f", a.calcularConsumoAlimentar(fatorAtividade)) + " kg/dia");
         System.out.println("  Versão com 2 parâmetros: "
@@ -292,9 +296,10 @@ public class SistemaAnimais {
         System.out.println("Quantidade por espécie: " + porEspecie);
         System.out.println("Consumo alimentar total estimado: " + String.format("%.3f", consumoTotal) + " kg/dia");
         System.out.println("Tutores sem animais: " + (tutoresSemAnimais.isEmpty() ? "nenhum" : tutoresSemAnimais));
-        System.out.println("\nJustificativa: o sistema persiste duas entidades ligadas em 1:N (um tutor possui vários animais). "
-                + "A hierarquia Animal, Mamífero e Ave é gravada em uma única tabela, com a coluna 'tipo' "
-                + "indicando a subclasse. O acesso ao banco é feito com JDBC puro, por meio de interfaces de repositório.");
+        System.out.println(
+                "\nJustificativa: o sistema persiste duas entidades ligadas em 1:N (um tutor possui vários animais). "
+                        + "A hierarquia Animal, Mamífero e Ave é gravada em uma única tabela, com a coluna 'tipo' "
+                        + "indicando a subclasse. O acesso ao banco é feito com JDBC puro, por meio de interfaces de repositório.");
     }
 
     // ================= Auxiliares de entrada =================

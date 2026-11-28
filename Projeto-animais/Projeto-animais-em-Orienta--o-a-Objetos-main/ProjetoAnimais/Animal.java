@@ -28,7 +28,8 @@ public abstract class Animal {
         setPeso(peso);
     }
 
-    // Cada subclasse informa seu tipo (usado pelo enum TipoAnimal na persistência) //
+    // Cada subclasse informa seu tipo (usado pelo enum TipoAnimal na persistência)
+    // //
     public abstract TipoAnimal getTipo();
 
     // Identificação e vínculo com o tutor //

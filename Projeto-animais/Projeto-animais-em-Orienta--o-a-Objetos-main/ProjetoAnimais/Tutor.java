@@ -43,6 +43,7 @@ public class Tutor {
     }
 
     public void exibirInformacoes() {
-        System.out.println("[ID " + id + "] Tutor: " + nome + ", Telefone: " + (telefone.isEmpty() ? "não informado" : telefone));
+        System.out.println(
+                "[ID " + id + "] Tutor: " + nome + ", Telefone: " + (telefone.isEmpty() ? "não informado" : telefone));
     }
 }

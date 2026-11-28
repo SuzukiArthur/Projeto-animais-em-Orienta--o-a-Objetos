@@ -2,7 +2,6 @@ package ProjetoAnimais;
 
 // Subclasse 1 da hierarquia //
 
-
 public class Mamifero extends Animal {
 
     private int numeroPatas;
