@@ -37,21 +37,21 @@ erDiagram
     TUTOR ||--o{ ANIMAL : possui
     TUTOR {
         INT id PK
-        TEXT nome
-        TEXT telefone
+        VARCHAR nome
+        VARCHAR telefone
     }
     ANIMAL {
         INT id PK
         INT tutor_id FK
-        TEXT tipo
-        TEXT nome
-        TEXT especie
-        INTEGER idade
-        REAL peso
-        INTEGER numero_patas
-        REAL producao_leite
-        REAL envergadura_asas
-        INTEGER capacidade_voo
+        VARCHAR tipo
+        VARCHAR nome
+        VARCHAR especie
+        INT idade
+        DOUBLE peso
+        INT numero_patas
+        DOUBLE producao_leite
+        DOUBLE envergadura_asas
+        TINYINT capacidade_voo
     }
 ```
 
@@ -63,7 +63,7 @@ erDiagram
 
 - **Linguagem:** Java 17 ou superior (usa `switch` com `->` e *pattern matching* em `instanceof`).
 - **Persistência:** JDBC puro (sem JPA, sem Hibernate).
-- **Banco de dados:** MySQL 8, via driver `mysql-connector-j` (com.mysql), versão 8.x.
+- **Banco de dados:** MySQL 8, via driver `mysql-connector-j` (já incluso em `ProjetoAnimais/lib/`).
 - **IDE:** qualquer uma (IntelliJ IDEA, Eclipse, VS Code) ou linha de comando.
 - **JDK:** 17 ou superior.
 
@@ -73,7 +73,7 @@ erDiagram
 Projeto-animais-em-Orienta--o-a-Objetos-main/
 ├── README.md
 ├── SistemaAnimais.java                  Menu CLI e fluxo principal
-├── schema.sql                           Script SQL opcional
+├── animaisob.sql                        Script SQL opcional
 └── ProjetoAnimais/
     ├── Animal.java                      Classe base abstrata da hierarquia
     ├── Mamifero.java                    Subclasse de Animal
@@ -85,12 +85,13 @@ Projeto-animais-em-Orienta--o-a-Objetos-main/
     ├── excecao/
     │   ├── PersistenciaException.java           Falhas de acesso ao banco
     │   └── RecursoNaoEncontradoException.java   ID inexistente
+    ├── lib/
+    │   └── mysql-connector-j-26.10.0.jar   Driver do MySQL
     └── repositorio/
         ├── Repositorio.java             Interface genérica de CRUD
         ├── RepositorioTutor.java        Interface para Tutor
         ├── RepositorioAnimal.java       Interface para Animal (inclui consulta por tutor)
         └── jdbc/
-            ├── ConexaoMySQL.java       Conexão e criação das tabelas
             ├── TutorRepositorioJdbc.java
             └── AnimalRepositorioJdbc.java
 ```
@@ -101,9 +102,9 @@ Conceitos das aulas aplicados: herança e polimorfismo (aulas anteriores à 7), 
 
 ### 7.1 Preparar o MySQL e o driver
 
-1. Tenha um servidor MySQL 8 em execução (porta 3306). O programa cria o banco `animais` e as tabelas sozinho. Opcionalmente, rode o `schema.sql`.
-2. Crie a pasta `lib/` na raiz e baixe o `mysql-connector-j-8.4.0.jar` do Maven Central para dentro dela.
-3. A conexão usa por padrão `localhost:3306`, banco `animais`, usuário `root` e senha vazia. Para mudar, defina as variáveis de ambiente `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD`.
+1. Tenha um servidor MySQL 8 em execução (porta 3306). O programa cria o banco `animais` e as tabelas sozinho. Opcionalmente, rode o `animaisob.sql`.
+2. O driver já está em `ProjetoAnimais/lib/mysql-connector-j-26.10.0.jar`, não precisa baixar.
+3. A conexão usa por padrão `localhost:3306`, banco `animais`, usuário `root` e a senha definida no `ConexaoMySQL.java`. Para usar outra, defina as variáveis de ambiente `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` e `DB_PASSWORD`.
 4. Iniciar pelo Cmd/Terminal `Net Start Mysql80`
 
 ### 7.2 Compilar e executar pela linha de comando
@@ -112,8 +113,8 @@ Linux / macOS:
 
 ```bash
 mkdir -p out
-javac -d out -cp lib/mysql-connector-j-8.4.0.jar $(find . -name "*.java")
-DB_PASSWORD=suasenha java -cp out:lib/mysql-connector-j-8.4.0.jar SistemaAnimais
+javac -d out -cp ProjetoAnimais/lib/mysql-connector-j-26.10.0.jar $(find . -name "*.java")
+DB_PASSWORD=suasenha java -cp out:ProjetoAnimais/lib/mysql-connector-j-26.10.0.jar SistemaAnimais
 ```
 
 Windows (Prompt de Comando):
@@ -121,15 +122,15 @@ Windows (Prompt de Comando):
 ```bat
 mkdir out
 dir /s /b *.java > fontes.txt
-javac -d out -cp lib\mysql-connector-j-8.4.0.jar @fontes.txt
+javac -d out -cp ProjetoAnimais\lib\mysql-connector-j-26.10.0.jar @fontes.txt
 set DB_PASSWORD=suasenha
-java -cp out;lib\mysql-connector-j-8.4.0.jar SistemaAnimais
+java -cp out;ProjetoAnimais\lib\mysql-connector-j-26.10.0.jar SistemaAnimais
 ```
 
 ### 7.3 Executar pela IDE
 
 1. Crie um projeto Java e importe os arquivos `.java` mantendo as pastas (`ProjetoAnimais/...`).
-2. Adicione `mysql-connector-j-8.4.0.jar` às dependências do projeto (em IntelliJ: *Project Structure → Libraries*; em Eclipse: *Build Path → Add External JARs*).
+2. Adicione o `mysql-connector-j-26.10.0.jar` (da pasta `ProjetoAnimais/lib`) às dependências do projeto (em IntelliJ: *Project Structure → Libraries*; em Eclipse: *Build Path → Add External JARs*).
 3. Execute a classe `SistemaAnimais`.
 
 O banco `animais` é criado automaticamente no servidor MySQL. Se o MySQL estiver desligado ou o driver não estiver no classpath, o programa exibe uma mensagem explicando o problema e encerra.
