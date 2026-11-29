@@ -1,7 +1,7 @@
 # Sistema de Gerenciamento de Animais
 
 Projeto 2 (P2) da disciplina de Programação Orientada a Objetos com Java e JPA.
-Aplicação Java de console que persiste dados em banco relacional (MySQL) com **JDBC puro**, usando **duas entidades ligadas em relacionamento 1:N**.
+Aplicação Java de console que persiste dados em banco relacional (MySQL) com JDBC puro, usando duas entidades ligadas em relacionamento 1:N.
 
 ## 1. Integrantes
 
@@ -18,7 +18,7 @@ Um tutor pode ser responsável por vários animais; cada animal pertence a um ú
 
 ## 3. Descrição do Sistema
 
-O sistema permite cadastrar **tutores** e **animais**, consultar, atualizar e remover ambos pelo menu de console, calcular o consumo alimentar diário de um animal e gerar um relatório geral.
+O sistema permite cadastrar tutores e animais, consultar, atualizar e remover ambos pelo menu de console, calcular o consumo alimentar diário de um animal e gerar um relatório geral.
 
 Os animais seguem a hierarquia da parte 1 do projeto:
 
@@ -30,7 +30,7 @@ Os dados são gravados em um banco MySQL (`animais`), criado automaticamente. Ao
 
 ## 4. Modelo de Dados
 
-O sistema modela **2 entidades** relacionadas em **1:N**: um `Tutor` possui vários `Animal`.
+O sistema modela 2 entidades relacionadas em **1:N**: um `Tutor` possui vários `Animal`.
 
 ```mermaid
 erDiagram
