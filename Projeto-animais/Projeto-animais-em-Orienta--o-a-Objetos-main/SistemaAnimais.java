@@ -296,10 +296,6 @@ public class SistemaAnimais {
         System.out.println("Quantidade por espécie: " + porEspecie);
         System.out.println("Consumo alimentar total estimado: " + String.format("%.3f", consumoTotal) + " kg/dia");
         System.out.println("Tutores sem animais: " + (tutoresSemAnimais.isEmpty() ? "nenhum" : tutoresSemAnimais));
-        System.out.println(
-                "\nJustificativa: o sistema persiste duas entidades ligadas em 1:N (um tutor possui vários animais). "
-                        + "A hierarquia Animal, Mamífero e Ave é gravada em uma única tabela, com a coluna 'tipo' "
-                        + "indicando a subclasse. O acesso ao banco é feito com JDBC puro, por meio de interfaces de repositório.");
     }
 
     // ================= Auxiliares de entrada =================

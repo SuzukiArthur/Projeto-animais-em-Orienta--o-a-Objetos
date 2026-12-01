@@ -20,4 +20,9 @@ CREATE TABLE IF NOT EXISTS animal (
     envergadura_asas DOUBLE,
     capacidade_voo   TINYINT(1),
     CONSTRAINT fk_animal_tutor FOREIGN KEY (tutor_id) REFERENCES tutor(id) ON DELETE CASCADE
-) ENGINE=InnoDB;CREATE TABLE IF NOT EXISTS animal (     id               INT AUTO_INCREMENT PRIMARY KEY,     tutor_id         INT          NOT NULL,     tipo             VARCHAR(20)  NOT NULL,     nome             VARCHAR(100) NOT NULL,     especie          VARCHAR(100) NOT NULL,     idade            INT          NOT NULL,     peso             DOUBLE       NOT NULL,     numero_patas     INT,     producao_leite   DOUBLE,     envergadura_asas DOUBLE,     capacidade_voo   TINYINT(1),     CONSTRAINT fk_animal_tutor FOREIGN KEY (tutor_id) REFERENCES tutor(id) ON DELETE CASCADE ) ENGINE=InnoDB
+) ENGINE=InnoDB;
+
+SELECT animal.id, animal.nome, tutor.nome, tutor.id FROM animal
+INNER JOIN tutor
+    ON animal.tutor_id = tutor.id;
+SELECT * FROM tutor;
