@@ -5,8 +5,6 @@ import java.util.List;
 import ProjetoAnimais.excecao.PersistenciaException;
 import ProjetoAnimais.excecao.RecursoNaoEncontradoException;
 
-// Interface genérica de CRUD (Aula 7: interfaces) //
-// Quem implementa decide como persistir (aqui: JDBC com MySQL) //
 
 public interface Repositorio<T> {
 
